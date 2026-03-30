@@ -1,39 +1,172 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# Smart Connectivity Guard 🌐
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+A lightweight Flutter package that automatically handles internet connectivity changes in your app.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+This package detects real internet connection status and displays an offline UI when the device loses internet connectivity. When the connection returns, the app automatically resumes.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+It is built using **internet_connection_checker_plus** to ensure accurate internet detection instead of only checking WiFi or mobile network availability.
 
-## Features
+---
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+## ✨ Features
 
-## Getting started
+* 🌐 Real internet connectivity detection
+* 📡 Automatic offline UI screen
+* 🔄 Auto reconnect handling
+* ⚡ Runtime connectivity updates
+* 🧩 Simple wrapper integration
+* 📦 Lightweight and easy to integrate
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+---
 
-## Usage
+## 📦 Installation
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+Add the dependency in your `pubspec.yaml`.
 
-```dart
-const like = 'sample';
+```yaml
+dependencies:
+ flutter_offline_notifications:
+    path: ../
 ```
 
-## Additional information
+Then run:
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+```bash
+flutter pub get
+```
+
+---
+
+## 🚀 Getting Started
+
+Import the package:
+
+```dart
+import 'package:flutter_offline_notifications/flutter_offline_notifications.dart';
+
+```
+
+---
+
+## 🌳 Wrap Your App
+
+Wrap your app or screen using `ConnectivityWrapper`.
+
+```dart
+runApp(
+  MaterialApp(
+    home: ConnectivityWrapper(
+      child: MyHomePage(),
+    ),
+  ),
+);
+```
+
+---
+
+## 📡 Automatic Internet Detection
+
+The package listens to internet status using a stream.
+
+* Internet Connected → App runs normally
+* Internet Disconnected → Offline screen appears
+* Internet Reconnected → App automatically resumes
+
+No manual internet checking is required.
+
+---
+
+## 🧩 Offline UI
+
+The default offline UI includes:
+
+* WiFi off icon
+* "No Internet Connection" message
+
+Example UI:
+
+```dart
+const Icon(
+  Icons.wifi_off,
+  size: 100,
+  color: Colors.red,
+)
+```
+
+---
+
+## 📱 Example
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_offline_notifications/flutter_offline_notifications.dart';
+
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+    return MaterialApp(
+
+      home: ConnectivityWrapper(
+
+        child: Scaffold(
+
+          appBar: AppBar(title: const Text("Connectivity Example")),
+
+          body: const Center(
+            child: Text("Internet Connected"),
+          ),
+
+        ),
+
+      ),
+
+    );
+
+  }
+
+}
+```
+
+---
+
+## 📌 Use Cases
+
+* API based applications
+* Chat applications
+* Social media apps
+* Banking apps
+* Any app that requires stable internet connectivity
+
+---
+
+## 📷 Demo
+
+
+
+https://github.com/user-attachments/assets/ce2f4b08-c7ef-4cb2-b28e-c7947abd39d6
+
+
+---
+
+## 📄 License
+
+MIT License
+
+Copyright (c) 2026 Excelsior Technologies
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction.
+
+---
+
+
+
+---
