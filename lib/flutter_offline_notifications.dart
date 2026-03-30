@@ -1,5 +1,5 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+library flutter_offline_notifications;
+
+export 'src/connectivity_wrapper.dart';
+export 'src/offline_widget.dart';
+export 'src/connectivity_service.dart';
